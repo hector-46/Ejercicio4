@@ -4,23 +4,20 @@ phases:
   install:
     runtime-versions:
       python: 3.11
-    commands:
-      - echo "Instalando dependencias..."
-
-  pre_build:
-    commands:
-      - echo "Inicio de pre-build"
 
   build:
     commands:
-      - echo "Ejecutando script Python..."
+      - echo "Ejecutando script..."
       - python script.py
 
   post_build:
     commands:
-      - echo "Validando resultado..."
-      - test -f resultado.txt || (echo "ERROR: resultado.txt no fue generado" && exit 1)
-      - echo "Build completado correctamente"
+      - echo "Validando archivo..."
+      - |
+        if [ ! -f resultado.txt ]; then
+          echo "ERROR: resultado.txt no existe"
+          exit 1
+        fi
 
 artifacts:
   files:
