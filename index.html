@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de Temperaturas</title>
+</head>
+<body>
+    <h1>Top 10 Estados con Mayor Temperatura</h1>
+    <pre id="contenido">Cargando...</pre>
+
+    <script>
+        fetch('resultado.txt')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('contenido').textContent = data;
+            })
+            .catch(error => {
+                document.getElementById('contenido').textContent = "Error al cargar datos";
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo "Instalando dependencias..."
+
+  pre_build:
+    commands:
+      - echo "Inicio de pre-build"
+
+  build:
+    commands:
+      - echo "Ejecutando script Python..."
+      - python script.py
+
+  post_build:
+    commands:
+      - echo "Validando resultado..."
+      - test -f resultado.txt || (echo "ERROR: resultado.txt no fue generado" && exit 1)
+      - echo "Build completado correctamente"
+
+artifacts:
+  files:
+    - '**/*'
+    

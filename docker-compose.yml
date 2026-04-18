@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  app:
+    image: python:3.11
+    container_name: aws_pipeline_app
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: bash -c "python script.py && tail -f /dev/null"
