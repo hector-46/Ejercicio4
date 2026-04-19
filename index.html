@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="es">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Resultados de Temperaturas</title>
+    <title>Top 10 Estados con Mayor Temperatura</title>
 </head>
 <body>
-    <h1>Top 10 Estados con Mayor Temperatura</h1>
-    <pre id="contenido">Cargando...</pre>
 
-    <script>
-        fetch('resultado.txt')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('contenido').textContent = data;
-            })
-            .catch(error => {
-                document.getElementById('contenido').textContent = "Error al cargar datos";
-            });
-    </script>
+<h1>Top 10 Estados con Mayor Temperatura</h1>
+
+<pre id="data">Cargando datos...</pre>
+
+<script>
+fetch("http://35.172.225.101:8000/resultado.txt")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("data").textContent = data;
+  })
+  .catch(error => {
+    document.getElementById("data").textContent = "Error cargando datos";
+  });
+</script>
+
 </body>
 </html>
